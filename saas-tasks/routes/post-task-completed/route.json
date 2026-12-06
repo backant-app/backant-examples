@@ -1,0 +1,5 @@
+{
+  "method": "POST",
+  "path": "/tasks/completed",
+  "flow": "task-completed"
+}

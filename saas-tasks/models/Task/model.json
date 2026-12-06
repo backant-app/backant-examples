@@ -1,0 +1,45 @@
+{
+  "modelName": "Task",
+  "fields": [
+    {
+      "name": "title",
+      "type": "string",
+      "rules": [
+        {
+          "type": "required",
+          "errorMessage": "Title is required",
+          "errorCode": "TITLE_REQUIRED",
+          "errorStatus": 400
+        }
+      ]
+    },
+    {
+      "name": "status",
+      "type": "string",
+      "default": "open",
+      "rules": []
+    },
+    {
+      "name": "priority",
+      "type": "string",
+      "default": "medium",
+      "rules": []
+    }
+  ],
+  "indexes": [
+    {
+      "fields": [
+        "status"
+      ],
+      "unique": false,
+      "name": "status_idx"
+    }
+  ],
+  "uniqueConstraints": [],
+  "options": {
+    "timestamps": true
+  },
+  "metadata": {
+    "description": "Starter SaaS Task model"
+  }
+}

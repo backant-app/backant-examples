@@ -1,0 +1,29 @@
+name: Validate Backant Examples
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install backant-cli
+        run: npm install -g backant-cli
+
+      - name: Validate saas-tasks
+        working-directory: saas-tasks
+        run: backant validate
+
+      - name: Validate ai-doc-pipeline
+        working-directory: ai-doc-pipeline
+        run: backant validate

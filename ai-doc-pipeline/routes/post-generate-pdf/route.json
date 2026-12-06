@@ -1,0 +1,5 @@
+{
+  "method": "POST",
+  "path": "/documents/:id/pdf",
+  "action": "./action.ts"
+}

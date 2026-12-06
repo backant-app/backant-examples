@@ -1,0 +1,32 @@
+{
+  "name": "task-completed",
+  "entry": "triggerNode",
+  "nodes": {
+    "triggerNode": {
+      "id": "triggerNode",
+      "type": "trigger",
+      "nodeName": "triggerNode",
+      "next": { "nodeId": "checkPriority" }
+    },
+    "checkPriority": {
+      "id": "checkPriority",
+      "type": "if",
+      "nodeName": "checkPriority",
+      "condition": "trigger.body.priority == 'high'",
+      "then": { "nodeId": "escalateHighPriority" },
+      "else": { "nodeId": "recordCompletion" }
+    },
+    "escalateHighPriority": {
+      "id": "escalateHighPriority",
+      "type": "action",
+      "nodeName": "escalateHighPriority",
+      "code": "export default async function (ctx, input) { const taskId = String(ctx.trigger?.body?.taskId || 'unknown'); return { escalated: true, taskId, env: ctx.env?.env || 'dev' }; }"
+    },
+    "recordCompletion": {
+      "id": "recordCompletion",
+      "type": "action",
+      "nodeName": "recordCompletion",
+      "code": "export default async function (ctx, input) { const total = await ctx.models.Task.count({ status: 'done' }); return { escalated: false, completedTasks: total }; }"
+    }
+  }
+}

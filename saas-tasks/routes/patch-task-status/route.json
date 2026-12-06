@@ -1,0 +1,5 @@
+{
+  "method": "PATCH",
+  "path": "/tasks/:id/status",
+  "action": "./action.ts"
+}

@@ -1,0 +1,25 @@
+{
+  "modelName": "Project",
+  "fields": [
+    {
+      "name": "name",
+      "type": "string",
+      "rules": [{ "type": "required" }]
+    },
+    {
+      "name": "slug",
+      "type": "string",
+      "rules": [{ "type": "required" }]
+    },
+    {
+      "name": "archived",
+      "type": "boolean",
+      "rules": []
+    }
+  ],
+  "indexes": [
+    {
+      "fields": ["slug"]
+    }
+  ]
+}

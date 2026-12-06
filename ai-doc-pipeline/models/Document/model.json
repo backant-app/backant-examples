@@ -1,0 +1,35 @@
+{
+  "modelName": "Document",
+  "fields": [
+    {
+      "name": "title",
+      "type": "string",
+      "rules": [{ "type": "required" }]
+    },
+    {
+      "name": "status",
+      "type": "string",
+      "rules": [{ "type": "required" }]
+    },
+    {
+      "name": "sourceAssetId",
+      "type": "string",
+      "rules": []
+    },
+    {
+      "name": "pdfAssetId",
+      "type": "string",
+      "rules": []
+    },
+    {
+      "name": "transcript",
+      "type": "string",
+      "rules": []
+    }
+  ],
+  "indexes": [
+    {
+      "fields": ["status"]
+    }
+  ]
+}
