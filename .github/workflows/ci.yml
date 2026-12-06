@@ -1,4 +1,4 @@
-name: Validate Backant Examples
+name: Validate & Test Backant Examples
 
 on:
   push:
@@ -6,7 +6,7 @@ on:
   pull_request:
 
 jobs:
-  validate:
+  verify:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -17,13 +17,22 @@ jobs:
         with:
           node-version: 20
 
+      - name: Install test dependencies & run handler unit tests
+        run: |
+          npm install
+          npm test
+
       - name: Install backant-cli
         run: npm install -g backant-cli
 
-      - name: Validate saas-tasks
+      - name: Validate & compile snapshot for saas-tasks
         working-directory: saas-tasks
-        run: backant validate
+        run: |
+          backant validate
+          backant snapshot --out /tmp/saas-tasks.snapshot.json
 
-      - name: Validate ai-doc-pipeline
+      - name: Validate & compile snapshot for ai-doc-pipeline
         working-directory: ai-doc-pipeline
-        run: backant validate
+        run: |
+          backant validate
+          backant snapshot --out /tmp/ai-doc-pipeline.snapshot.json

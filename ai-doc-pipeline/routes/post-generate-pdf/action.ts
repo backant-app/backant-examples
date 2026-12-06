@@ -1,3 +1,5 @@
+const MAX_HTML_BYTES = 512 * 1024; // 512 KB
+
 function escapeHtml(raw: string): string {
   return raw
     .replace(/&/g, "&amp;")
@@ -7,9 +9,13 @@ function escapeHtml(raw: string): string {
 }
 
 export default async function (ctx: any) {
+  if (!ctx.req.user?.id) {
+    return ctx.error(401, "UNAUTHORIZED", "Authentication required.");
+  }
+
   const id = String(ctx.req.params?.id || "").trim();
-  if (!id) {
-    return ctx.error(400, "DOCUMENT_ID_REQUIRED", "Route parameter :id is required.");
+  if (!id || id.length > 128 || /[^a-zA-Z0-9_-]/.test(id)) {
+    return ctx.error(400, "INVALID_DOCUMENT_ID", "Route parameter :id must be a valid identifier.");
   }
 
   const doc = await ctx.models.Document.findOneById(id);
@@ -32,6 +38,10 @@ export default async function (ctx: any) {
     <p>${escapeHtml(String(doc.transcript || "No transcript available yet."))}</p>
   </body>
 </html>`;
+
+  if (html.length > MAX_HTML_BYTES) {
+    return ctx.error(413, "HTML_TOO_LARGE", "Rendered HTML exceeds 512 KB safety limit.");
+  }
 
   const rendered = await ctx.services.pdf.render({
     html,
